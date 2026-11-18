@@ -11,7 +11,7 @@ A Windows-compatible smart factory monitoring prototype that demonstrates IT/OT 
 
 ## Network Topology
 
-![Smart Factory Cisco-style network topology](assets/cisco-topology.svg)
+![Smart Factory Cisco Packet Tracer topology](assets/cisco-topology.png)
 
 The laboratory topology separates the network into three logical zones:
 
@@ -63,7 +63,7 @@ The laboratory topology separates the network into three logical zones:
 ```text
 SmartFactoryNetwork/
 ├── assets/
-│   ├── cisco-topology.svg
+│   ├── cisco-topology.png
 │   └── screenshots/
 ├── clients/
 │   ├── it_client/
