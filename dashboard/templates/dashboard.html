@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ dashboard_title }} · Smart Factory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script defer src="{{ url_for('static', filename='js/app.js') }}"></script>
+</head>
+<body data-role="{{ role }}" data-user="{{ user }}">
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand-mark" href="/dashboard" aria-label="Smart Factory home">
+                <span class="brand-icon" aria-hidden="true">SF</span>
+                <span class="brand-copy">
+                <div class="eyebrow">Industrial Monitoring</div>
+                <h1>{{ dashboard_title }}</h1>
+                </span>
+            </a>
+            <div class="topbar-right">
+                <span class="connection-state"><span class="status-dot"></span><span id="connection-label">Connected</span></span>
+                <button type="button" class="button button-secondary" id="refresh-button">Refresh</button>
+                <button type="button" class="button button-secondary" id="auto-refresh-button" aria-pressed="true">Pause updates</button>
+                <span class="user-chip"><span class="user-avatar">{{ user[0]|upper }}</span><span><strong>{{ user }}</strong><small>{{ role }}</small></span></span>
+                <a href="/logout" class="logout-link">Sign out</a>
+            </div>
+        </header>
+
+        <main>
+        <section class="page-heading">
+            <div>
+                <p class="section-kicker">OVERVIEW</p>
+                <h2 id="welcome-heading">Good day</h2>
+                <p class="dashboard-intro" id="dashboard-intro"></p>
+            </div>
+            <span class="last-updated">Updated <time id="last-updated">—</time></span>
+        </section>
+
+        <section class="stats-grid" aria-label="Factory status">
+            <article class="stat-card accent-blue role-panel" data-roles="Administrator,IT User,Viewer">
+                <span class="stat-icon">01</span>
+                <div class="label">IT Network</div>
+                <div class="value" id="it-status">Enabled</div>
+                <div class="stat-caption">Business systems</div>
+            </article>
+            <article class="stat-card accent-green role-panel" data-roles="Administrator,OT Operator,Viewer">
+                <span class="stat-icon">02</span>
+                <div class="label">OT Network</div>
+                <div class="value" id="ot-status">Active</div>
+                <div class="stat-caption">Production systems</div>
+            </article>
+            <article class="stat-card accent-gold role-panel" data-roles="Administrator,IT User,Viewer">
+                <span class="stat-icon">03</span>
+                <div class="label">DMZ</div>
+                <div class="value" id="dmz-status">Monitored</div>
+                <div class="stat-caption">Secure transfer zone</div>
+            </article>
+            <article class="stat-card accent-red role-panel" data-roles="Administrator,OT Operator,Viewer">
+                <span class="stat-icon">04</span>
+                <div class="label">Alerts</div>
+                <div class="value" id="alert-status">Normal</div>
+                <div class="stat-caption">Current factory mode</div>
+            </article>
+        </section>
+
+        <section class="panel-row role-panel" data-roles="Administrator,OT Operator,Viewer">
+            <div class="panel large-panel">
+                <div class="panel-header">
+                    <div><p class="section-kicker">LIVE TELEMETRY</p><h2>Temperature &amp; smoke</h2></div>
+                    <label class="chart-range">Readings
+                        <select id="history-range" aria-label="Number of chart readings">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30" selected>30</option>
+                        </select>
+                    </label>
+                </div>
+                <canvas id="historyChart"></canvas>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><div><p class="section-kicker">SYSTEM</p><h2>Factory overview</h2></div></div>
+                <div id="role-banner" class="role-banner"></div>
+                <ul class="info-list" id="overview-list"></ul>
+                <div class="permission-list" id="permission-list"></div>
+            </div>
+        </section>
+
+        <section class="panel-row role-panel" data-roles="Administrator,IT User,Viewer">
+            <div class="panel">
+                <div class="panel-header"><div><p class="section-kicker">CONNECTIVITY</p><h2>Network traffic</h2></div></div>
+                <div id="network-stats" class="mini-grid"></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header"><div><p class="section-kicker">WIRELESS</p><h2>Wi-Fi signal</h2></div></div>
+                <div id="wifi-status" class="mini-grid"></div>
+            </div>
+        </section>
+
+        <section class="panel-row role-panel" data-roles="Administrator,IT User,Viewer">
+            <div class="panel">
+                <div class="panel-header"><div><p class="section-kicker">DEVICES</p><h2>Connected clients</h2></div></div>
+                <table>
+                    <thead>
+                        <tr><th>Device</th><th>Role</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="client-table"></tbody>
+                </table>
+            </div>
+            <div class="panel">
+                <div class="panel-header log-header">
+                    <div><p class="section-kicker">AUDIT TRAIL</p><h2>Security logs</h2></div>
+                    <input id="log-search" class="search-input" type="search" placeholder="Filter activity" aria-label="Filter security logs">
+                </div>
+                <div id="security-logs" class="log-list"></div>
+            </div>
+        </section>
+
+        <section class="panel-row role-panel" data-roles="Administrator,OT Operator">
+            <div class="panel">
+                <div class="panel-header"><div><p class="section-kicker">OPERATOR ACTION</p><h2>Submit sensor reading</h2></div></div>
+                <form id="sensor-form" class="dashboard-form">
+                    <label for="sensor-temperature">Temperature (°C)</label>
+                    <input id="sensor-temperature" name="temperature" type="number" step="any" value="45" required>
+                    <label for="sensor-smoke">Smoke level</label>
+                    <input id="sensor-smoke" name="smoke" type="number" step="any" value="5" required>
+                    <label for="sensor-machine-status">Machine status</label>
+                    <select id="sensor-machine-status" name="machine_status">
+                        <option>Running</option>
+                        <option>Idle</option>
+                        <option>Maintenance</option>
+                    </select>
+                    <label for="sensor-production-line">Production line</label>
+                    <input id="sensor-production-line" name="production_line" value="Line A" required>
+                    <button type="submit">Submit reading</button>
+                    <p class="form-message" id="sensor-message" role="status"></p>
+                </form>
+            </div>
+            <div class="panel role-panel" data-roles="Administrator">
+                <div class="panel-header"><div><p class="section-kicker">ADMINISTRATION</p><h2>Alert thresholds</h2></div></div>
+                <form id="threshold-form" class="dashboard-form">
+                    <label for="temperature-warning">Temperature warning (°C)</label>
+                    <input id="temperature-warning" name="temperature_warning" type="number" step="any" required>
+                    <label for="temperature-critical">Temperature critical (°C)</label>
+                    <input id="temperature-critical" name="temperature_critical" type="number" step="any" required>
+                    <label for="smoke-warning">Smoke warning</label>
+                    <input id="smoke-warning" name="smoke_warning" type="number" step="any" required>
+                    <label for="smoke-critical">Smoke critical</label>
+                    <input id="smoke-critical" name="smoke_critical" type="number" step="any" required>
+                    <button type="submit">Save thresholds</button>
+                    <p class="form-message" id="threshold-message" role="status"></p>
+                </form>
+            </div>
+        </section>
+        </main>
+    </div>
+</body>
+</html>

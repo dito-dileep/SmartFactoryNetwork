@@ -1,0 +1,16 @@
+{
+  "server_host": "0.0.0.0",
+  "server_port": 5000,
+  "demo_users": {
+    "admin": "Admin@123",
+    "it_user": "ITUser@123",
+    "ot_operator": "OTUser@123",
+    "viewer": "Viewer@123"
+  },
+  "allowed_roles": [
+    "Administrator",
+    "IT User",
+    "OT Operator",
+    "Viewer"
+  ]
+}

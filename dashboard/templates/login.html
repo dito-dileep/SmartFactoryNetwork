@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Factory Network Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="login-page">
+    <div class="login-layout">
+        <section class="login-story">
+            <a class="brand-mark login-brand" href="/login">
+                <span class="brand-icon" aria-hidden="true">SF</span>
+                <span class="brand-copy"><div class="eyebrow">SECURE OPERATIONS</div><strong>Smart Factory</strong></span>
+            </a>
+            <div class="story-copy">
+                <p class="section-kicker">INDUSTRIAL INTELLIGENCE</p>
+                <h1>Clarity across<br>every operation.</h1>
+                <p>A considered view of your connected factory, from the production floor to the network edge.</p>
+            </div>
+            <div class="story-footer"><span class="status-dot"></span> IT / OT MONITORING · SECURE ACCESS</div>
+        </section>
+        <section class="login-box">
+            <div class="brand">
+                <p class="section-kicker">WELCOME BACK</p>
+                <h2>Sign in</h2>
+                <p>Use your assigned account to continue.</p>
+            </div>
+            <form method="post">
+                <label for="username">Username</label>
+                <input id="username" type="text" name="username" placeholder="Enter your username" autocomplete="username" required>
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                <button type="submit">Continue <span aria-hidden="true">→</span></button>
+                {% if error %}
+                    <div class="error-box" role="alert">{{ error }}</div>
+                {% endif %}
+            </form>
+            <details class="demo-users">
+                <summary>Demo accounts</summary>
+                <ul>
+                    <li><span>Administrator</span><strong>admin</strong></li>
+                    <li><span>IT operations</span><strong>it_user</strong></li>
+                    <li><span>OT operations</span><strong>ot_operator</strong></li>
+                    <li><span>Read-only viewer</span><strong>viewer</strong></li>
+                </ul>
+                <small>Demo passwords are listed in the project README.</small>
+            </details>
+        </section>
+    </div>
+</body>
+</html>
