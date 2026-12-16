@@ -9,7 +9,7 @@ A Windows-compatible smart factory monitoring prototype that demonstrates IT/OT 
 
 > This project is an application-level simulation for academic demonstration. It reproduces the concepts of the proposed Cisco Packet Tracer network on actual Windows laptops without requiring managed switches or industrial hardware.
 
-## Network Topology
+## Network Topology and info
 
 ![Smart Factory Cisco Packet Tracer topology](assets/cisco-topology.png)
 
@@ -45,7 +45,7 @@ The laboratory topology separates the network into three logical zones:
 - SQLite-based sensor historian
 - Security event and audit logging
 - Responsive desktop and mobile dashboard interface
-- Windows installation and startup scripts
+- Windows installation and startup scripts.
 
 ## Technology Stack
 
@@ -79,7 +79,7 @@ SmartFactoryNetwork/
 └── tests/
 ```
 
-## Quick Start
+## Quick Start:-
 
 Open **Command Prompt as Administrator**, enter the project directory, and run:
 
@@ -93,7 +93,7 @@ Open the dashboard at:
 - <http://localhost:5000/login>
 - `http://<SERVER-LAPTOP-IP>:5000/login` from another laptop
 
-## Demo Accounts
+## Demo Accounts:-
 
 | Role | Username | Password |
 |---|---|---|
